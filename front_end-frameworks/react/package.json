@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "lint": "eslint .",
-    "fix" : "eslint . --fix",
+    "fix": "eslint . --fix",
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist -e front_end-frameworks/react"
@@ -14,7 +14,6 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "bootstrap-icons": "^1.13.2",
-    "gh-pages": "^6.3.0",
     "lucide-react": "^1.84.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,6 +27,7 @@
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "gh-pages": "^6.3.0",
     "globals": "^17.14.0",
     "vite": "^8.4.0"
   }
