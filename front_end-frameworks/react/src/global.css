@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  /* Primary colors */
+  --color-bg-main: #020617;   /* Slate 950  */
+  --color-bg-alt: #000000;    /*    Black   */
+  --color-btn: #8B5CF6;       /* Violet 500 */
+  --color-highlight: #C4B5FD; /* Violet 300 */
+
+  /* Text colors */
+  --color-txt-main: #F8FAFC;  /* Slate 50  */
+  --color-txt-muted: #CBD5E1; /* Slate 300 */
+  --color-txt-dark: #64748B;  /* Slate 500 */
+}
