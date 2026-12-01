@@ -1,8 +1,14 @@
 import { Rocket } from 'lucide-react'
+import Header from "./components/Header.jsx"
 
 function App() {
   return (
-    <main></main>
+    <>
+    <Header />
+    <main>
+
+    </main>
+    </>
   )
 }
 
