@@ -2,13 +2,24 @@
 
 @theme {
   /* Primary colors */
-  --color-bg-main: #020617;   /* Slate 950  */
-  --color-bg-alt: #000000;    /*    Black   */
+  --color-main: #020617;      /* Slate 950  */
+  --color-alt: #000000;       /*    Black   */
   --color-btn: #8B5CF6;       /* Violet 500 */
+  --color-btn2: #7F22FE;       /* Violet 600 */
   --color-highlight: #C4B5FD; /* Violet 300 */
 
   /* Text colors */
-  --color-txt-main: #F8FAFC;  /* Slate 50  */
-  --color-txt-muted: #CBD5E1; /* Slate 300 */
-  --color-txt-dark: #64748B;  /* Slate 500 */
+  --color-main: #F8FAFC;      /* Slate 50  */
+  --color-muted: #CBD5E1;     /* Slate 300 */
+  --color-dark: #64748B;      /* Slate 500 */
+  --color-darker: #1D293D;    /* Slate 800 */
+  --color-darken: #020618;    /* Slate 900 */
+  --color-darkest: #0F172B;   /* Slate 950 */
+}
+
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-50 antialiased;
+  }
 }
