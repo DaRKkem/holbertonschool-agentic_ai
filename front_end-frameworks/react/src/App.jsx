@@ -1,13 +1,13 @@
-import { Rocket } from 'lucide-react'
 import Header from "./components/Header.jsx"
+import Hero from "./sections/Hero.jsx"
 
 function App() {
   return (
     <>
-    <Header />
-    <main>
-
-    </main>
+      <Header />
+      <main>
+        <Hero />
+      </main>
     </>
   )
 }
