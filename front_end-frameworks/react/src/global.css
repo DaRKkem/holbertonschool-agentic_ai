@@ -2,10 +2,10 @@
 
 @theme {
   /* Primary colors */
-  --color-main: #020617;      /* Slate 950  */
+  --color-main: #020617;      /* Slate 50   */
   --color-alt: #000000;       /*    Black   */
   --color-btn: #8B5CF6;       /* Violet 500 */
-  --color-btn2: #7F22FE;       /* Violet 600 */
+  --color-btn2: #7F22FE;      /* Violet 600 */
   --color-highlight: #C4B5FD; /* Violet 300 */
 
   /* Text colors */
