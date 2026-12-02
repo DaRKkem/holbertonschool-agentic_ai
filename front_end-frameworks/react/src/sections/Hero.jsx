@@ -11,9 +11,45 @@ function Hero() {
         <div className="relative max-w-6xl mx-auto px-6 flex flex-col justify-center items-center gap-8 text-center">
           <p className="px-4 py-2 flex flex-row justify-center items-center gap-2 text-xs text-highlight rounded-full border border-btn/20 bg-btn/10">
             <span className="block text-[8px]">✦</span>
-            The future of coding
+              The future of coding
             <span className="block text-[8px]">✦</span>
           </p>
+          <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none">
+            Build smarter workflows
+            <span class="block text-violet-300">with Agentic AI</span>
+          </h1>
+
+          <p class="max-w-2xl text-sm md:text-base text-slate-300">
+          Create autonomous AI agents that think, plan, and execute complex tasks. Transform your business with intelligent automation.
+          </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+          <a class="px-4 py-2 font-semibold text-violet-50 rounded-md transition bg-violet-500 hover:bg-violet-600 shadow-lg shadow-violet-500/30" href="https://www.holbertonschool.fr/" target="_blank" rel="noopener noreferrer">
+            Start learning with Holberton School →
+          </a>
+          <a class="px-4 py-2 font-semibold text-violet-50 rounded-md transition border border-slate-800 bg-slate-950 hover:bg-slate-900 shadow-lg shadow-slate-950/40" href="https://www.holbertonschool.fr/methodologie" target="_blank" rel="noopener noreferrer">
+            Methodology
+          </a>
+        </div>
+
+        <div class="w-full max-w-4xl mt-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="p-6 rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-950/40">
+            <strong class="block text-4xl font-black text-violet-300">10K+</strong>
+            <span class="block mt-1 text-xs text-slate-500">Active agents</span>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-950/40">
+            <strong class="block text-4xl font-black text-violet-300">99.9%</strong>
+            <span class="block mt-1 text-xs text-slate-500">Uptime</span>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-950/40">
+            <strong class="block text-4xl font-black text-violet-300">50M+</strong>
+            <span class="block mt-1 text-xs text-slate-500">Tasks automated</span>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-950/40">
+              <strong class="block text-4xl font-black text-violet-300">24/7</strong>
+              <span class="block mt-1 text-xs text-slate-500">Support</span>
+            </div>
+          </div>
         </div>
       </section>
     </>
