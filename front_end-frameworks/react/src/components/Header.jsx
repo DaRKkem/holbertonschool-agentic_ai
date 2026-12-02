@@ -10,10 +10,10 @@ function Header() {
         </a>
         <nav className="flex flex-row justify-center items-center gap-8 text-xs text-dark">
           <ul className="hidden md:flex flex-row justify-center items-center gap-8">
-            <li><a href="#about-section" className="hover:text-slate-50">About</a></li>
-            <li><a href="#features-section" className="hover:text-slate-50">Features</a></li>
-            <li><a href="#insights-section" className="hover:text-slate-50">Insights</a></li>
-            <li><a href="#contact-section" className="hover:text-slate-50">Contact</a></li>
+            <li><a href="#about-section" className="hover:text-main">About</a></li>
+            <li><a href="#features-section" className="hover:text-main">Features</a></li>
+            <li><a href="#insights-section" className="hover:text-main">Insights</a></li>
+            <li><a href="#contact-section" className="hover:text-main">Contact</a></li>
           </ul>
           <a href="https://www.holbertonschool.fr/rejoindre-lhippocamp" className="px-4 py-2 text-main font-semibold rounded-md bg-btn hover:bg-btn2 shadow-lg shadow-btn/30" target="_blank" rel="noopener noreferrer">Enroll now</a>
         </nav>
