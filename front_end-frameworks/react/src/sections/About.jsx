@@ -7,7 +7,7 @@ function About() {
   return (
     <section
       id="about-section"
-      className="py-24 section-dark"
+      className="section-dark"
     >
       <div className="container-page">
         {/* Eyebrow */}
