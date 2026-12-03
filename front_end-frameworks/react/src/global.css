@@ -114,7 +114,7 @@
 @utility card { @apply rounded-3xl border border-line bg-bg shadow-xl shadow-bg/40; }
 @utility icon-box { @apply flex-center rounded-lg bg-accent shadow-lg shadow-accent/40; }
 
-/* Boutons *//* Boutons */
+/* Boutons */
 @utility btn { @apply px-4 py-2 font-semibold rounded-md transition shadow-lg; }
 @utility btn-primary { @apply btn bg-accent hover:bg-accent-dark shadow-accent/30; }
 @utility btn-ghost { @apply btn border border-line bg-bg hover:bg-surface; }
