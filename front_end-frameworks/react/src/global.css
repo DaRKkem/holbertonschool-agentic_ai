@@ -80,7 +80,7 @@
 @theme {
   /* Fonds */
   --color-bg: #020618;          /*  Slate 950 : fond principal       */
-  --color-bg-alt: #000000;      /*  Noir : sections alternées        */
+  --color-bg-alt: #000000;      /*  Noir      : sections alternées   */
   --color-surface: #0F172B;     /*  Slate 900 : survol, séparateurs  */
   --color-line: #1D293D;        /*  Slate 800 : bordures             */
 
@@ -90,7 +90,7 @@
   --color-accent-soft: #C4B5FD; /*  Violet 300 : mots mis en avant   */
 
   /* Texte */
-  --color-text: #F8FAFC;        /*  Slate 50 : texte principal       */
+  --color-text: #F8FAFC;        /*  Slate 50  : texte principal      */
   --color-text-soft: #CBD5E1;   /*  Slate 300 : paragraphes          */
   --color-text-dim: #64748B;    /*  Slate 500 : texte secondaire     */
 }
