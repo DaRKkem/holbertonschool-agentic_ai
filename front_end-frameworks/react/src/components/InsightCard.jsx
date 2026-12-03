@@ -1,0 +1,27 @@
+/* InsightCard.jsx Component */
+
+function InsightCard({ category, title, description, image, index }) {
+  const isFirst = index === 0;
+
+  return (
+    <article className={`card group relative min-h-80 overflow-hidden ${isFirst ? "sm:col-span-2" : ""}`}>
+      <img
+        src={image}
+        alt={title}
+        className="absolute inset-0 w-full h-full object-cover opacity-50 transition duration-500 group-hover:scale-110 group-hover:opacity-75"
+      />
+
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 bg-linear-to-t from-black via-black/70 to-transparent"></div>
+
+      {/* Content */}
+      <div className="relative z-10 min-h-80 p-6 flex flex-col justify-end items-start text-start">
+        <span className="badge">{category}</span>
+        <h3 className="mt-2 text-2xl font-bold">{title}</h3>
+        <p className="max-w-sm mt-1 text-sm text-text-dim">{description}</p>
+      </div>
+    </article>
+  );
+}
+
+export default InsightCard;
