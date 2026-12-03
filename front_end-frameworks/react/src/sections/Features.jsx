@@ -6,7 +6,7 @@ import features from "../data/features.js";
 function Features() {
   return (
     <section id="about-section"
-      className="relative section-dark"
+      className="section-dark"
     >
       <div className="container-page">
         {/* Eyebrow */}
