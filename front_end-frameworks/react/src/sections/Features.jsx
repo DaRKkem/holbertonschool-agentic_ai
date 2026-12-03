@@ -1,11 +1,11 @@
 /* Features.jsx Component */
 
-import steps from "../data/steps";
 import features from "../data/features.js";
+import FeatureCard from "../components/FeatureCard.jsx"
 
 function Features() {
   return (
-    <section id="about-section"
+    <section id="features-section"
       className="section-dark"
     >
       <div className="container-page">
@@ -22,6 +22,17 @@ function Features() {
           <span className="block text-accent-soft">With powerful AI agents</span>
         </h2>
 
+        {/* FeatureCards */}
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((feature) => (
+            <FeatureCard
+              key={feature.title}
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
+          ))}
+        </div>
 
       </div>
     </section>
