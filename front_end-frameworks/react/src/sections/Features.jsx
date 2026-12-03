@@ -1,6 +1,6 @@
 /* Features.jsx Component */
 
-import { features } from "../data/features.js";
+import features from "../data/features.js";
 import FeatureCard from "../components/FeatureCard.jsx"
 
 function Features() {
