@@ -104,6 +104,7 @@
 /* Mise en page */
 @utility flex-center { @apply flex justify-center items-center; }
 @utility container-page { @apply relative max-w-6xl mx-auto px-6 flex flex-col items-center gap-8 text-center; }
+@utility section-dark { @apply relative flex flex-col justify-center items-center bg-bg-alt overflow-hidden; }
 
 /* Textes */
 @utility badge { @apply px-4 py-2 flex-center gap-2 text-xs text-accent-soft rounded-full border border-accent/20 bg-accent/10; }
