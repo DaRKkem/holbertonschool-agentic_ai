@@ -1,6 +1,6 @@
 /* About.jsx Component */
 
-import { steps } from "../data/steps.js";
+import steps from "../data/steps.js";
 
 
 function About() {
