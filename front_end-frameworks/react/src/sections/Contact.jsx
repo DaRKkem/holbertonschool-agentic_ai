@@ -161,7 +161,7 @@ function Contact() {
           <button
             type="submit"
             disabled={!isFormValid || isSending}
-            className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary shadow-accent/40 w-full disabled:opacity-60 disabled:cursor-not-allowed"
           >
             Send message
           </button>
