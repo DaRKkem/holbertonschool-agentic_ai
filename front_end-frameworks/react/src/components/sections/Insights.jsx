@@ -1,8 +1,10 @@
 /* Insights.jsx Component */
 
 import { useState, useEffect } from "react";
-import getInsights from "../services/insightsService.js";
-import InsightCard from "../components/InsightCard.jsx";
+import getInsights from "../../services/insightsService.js";
+import InsightCard from "../cards/InsightCard.jsx";
+import SectionBadge from "../ui/SectionBadge.jsx";
+import SectionTitle from "../ui/SectionTitle.jsx";
 
 function Insights() {
   const [insights, setInsights] = useState([]);
@@ -21,20 +23,16 @@ function Insights() {
   }, []);
 
   return (
-    <section id="insights-section" className="section-dark pb-24 scroll-mt-24 border-b border-surface">
+    <section id="insights-section" className="section-dark pb-24 border-b border-surface">
       <div className="container-page">
         {/* Eyebrow */}
-        <p className="badge">
-          <span className="block text-[8px]">✦</span>
-          Insights
-          <span className="block text-[8px]">✦</span>
-        </p>
+        <SectionBadge>Insights</SectionBadge>
 
         {/* Title */}
-        <h2 className="section-title">
+        <SectionTitle>
           Explore Agentic AI
           <span className="block text-accent-soft">Through real-world scenes</span>
-        </h2>
+        </SectionTitle>
 
         {/* Error */}
         {error && <p className="text-red-400">{error}</p>}

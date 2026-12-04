@@ -1,7 +1,8 @@
 /* About.jsx Component */
 
-import steps from "../data/steps.js";
-
+import steps from "../../data/steps";
+import SectionBadge from "../ui/SectionBadge.jsx";
+import SectionTitle from "../ui/SectionTitle.jsx";
 
 function About() {
   return (
@@ -11,17 +12,13 @@ function About() {
     >
       <div className="container-page">
         {/* Eyebrow */}
-        <p className="badge">
-          <span className="block text-[8px]">✦</span>
-          What is Agentic AI?
-          <span className="block text-[8px]">✦</span>
-        </p>
+        <SectionBadge>What is Agentic AI?</SectionBadge>
 
         {/* Title */}
-        <h2 className="section-title">
+        <SectionTitle>
           AI that does more than answer
           <span className="block text-accent-soft">It acts with purpose</span>
-        </h2>
+        </SectionTitle>
 
         {/* Intro */}
         <p className="section-intro text-start">

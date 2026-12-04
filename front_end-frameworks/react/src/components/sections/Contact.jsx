@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { FolderCode, Users, Sparkles, User, AtSign, Mail } from "lucide-react";
-import GradientBackground from "./GradientBackground.jsx";
+import GradientBackground from "../ui/GradientBackground.jsx"
+import SectionBadge from "../ui/SectionBadge.jsx";
+import SectionTitle from "../ui/SectionTitle.jsx";
+import Button from "../ui/Button.jsx";
 
 function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -43,38 +46,24 @@ function Contact() {
       {/* Gradient Background */}
       <GradientBackground />
 
-      <div className="container-page">
+      <div className="container-page w-full">
         {/* Eyebrow */}
-        <p className="badge">
-          <span className="block text-[8px]">✦</span>
-          Start your AI Journey
-          <span className="block text-[8px]">✦</span>
-        </p>
+        <SectionBadge>Start your AI journey</SectionBadge>
 
         {/* Title */}
-        <h2 className="section-title text-5xl md:text-7xl">
+        <SectionTitle className="text-5xl md:text-7xl">
           Ready to Explore
           <span className="block text-accent-soft">Agentic AI?</span>
-        </h2>
+        </SectionTitle>
 
         {/* Buttons*/}
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
-          <a
-            href="https://www.holbertonschool.fr/rejoindre-lhippocamp"
-            className="btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Button href="https://www.holbertonschool.fr/rejoindre-lhippocamp">
             Enroll at Holberton School →
-          </a>
-          <a
-            href="https://www.holbertonschool.fr/admission"
-            className="btn-ghost"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          </Button>
+          <Button href="https://www.holbertonschool.fr/admission" variant="ghost">
             Need more information?
-          </a>
+          </Button>
         </div>
 
         {/* Highlights */}
