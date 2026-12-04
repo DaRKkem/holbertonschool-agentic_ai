@@ -22,7 +22,7 @@ function Insights() {
 
   return (
     <section id="insights-section" className="section-dark pb-24 scroll-mt-24 border-b border-surface">
-      <div className="container-page w-full">
+      <div className="container-page">
         {/* Eyebrow */}
         <p className="badge">
           <span className="block text-[8px]">✦</span>
