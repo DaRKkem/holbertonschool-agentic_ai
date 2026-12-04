@@ -15,7 +15,7 @@ function Insights() {
       try {
         const data = await getInsights();
         setInsights(data);
-      } catch (err) {
+      } catch {
         setError("Unable to load insights.");
       }
     }
