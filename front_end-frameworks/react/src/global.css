@@ -85,9 +85,9 @@
   --color-line: #1D293D;        /*  Slate 800 : bordures             */
 
   /* Accent */
-  --color-accent: #8B5CF6;      /*  Violet 500 : boutons             */
-  --color-accent-dark: #7F22FE; /*  Violet 600 : survol bouton       */
-  --color-accent-soft: #C4B5FD; /*  Violet 300 : mots mis en avant   */
+  --color-accent: var(--color-violet-500);      /*  Violet 500 : boutons             */
+  --color-accent-dark: var(--color-violet-600); /*  Violet 600 : survol bouton       */
+  --color-accent-soft: var(--color-violet-300); /*  Violet 300 : mots mis en avant   */
 
   /* Text */
   --color-text: #F8FAFC;        /*  Slate 50  : texte principal      */
