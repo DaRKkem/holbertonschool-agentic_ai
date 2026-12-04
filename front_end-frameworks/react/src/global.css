@@ -78,7 +78,7 @@
 */
 
 @theme {
-  /* Fonds */
+  /* Background */
   --color-bg: #020618;          /*  Slate 950 : fond principal       */
   --color-bg-alt: #000000;      /*  Noir      : sections alternées   */
   --color-surface: #0F172B;     /*  Slate 900 : survol, séparateurs  */
@@ -89,7 +89,7 @@
   --color-accent-dark: #7F22FE; /*  Violet 600 : survol bouton       */
   --color-accent-soft: #C4B5FD; /*  Violet 300 : mots mis en avant   */
 
-  /* Texte */
+  /* Text */
   --color-text: #F8FAFC;        /*  Slate 50  : texte principal      */
   --color-text-soft: #CBD5E1;   /*  Slate 300 : paragraphes          */
   --color-text-dim: #64748B;    /*  Slate 500 : texte secondaire     */
@@ -102,21 +102,26 @@
 }
 
 
-/* Mise en page */
+/* Layout */
 @utility flex-center { @apply flex justify-center items-center; }
-@utility container-page { @apply relative max-w-6xl mx-auto px-6 flex flex-col items-center gap-8 text-center; }
+@utility container-page { @apply relative w-full max-w-6xl mx-auto px-6 flex flex-col justify-center items-center gap-8 text-center; }
 @utility section-dark { @apply relative pt-24 flex flex-col justify-center items-center bg-bg-alt overflow-hidden; }
 
-/* Textes */
+/* Texts */
 @utility badge { @apply px-4 py-2 flex-center gap-2 text-xs text-accent-soft rounded-full border border-accent/20 bg-accent/10; }
 @utility section-title { @apply max-w-4xl text-4xl md:text-5xl font-black tracking-tight leading-none; }
 @utility section-intro { @apply max-w-2xl text-sm md:text-base text-text-soft; }
 
-/* Boîtes */
+/* Boxes */
 @utility card { @apply rounded-3xl border border-line bg-bg shadow-xl shadow-bg/40; }
 @utility icon-box { @apply flex-center rounded-lg bg-accent shadow-lg shadow-accent/40; }
 
-/* Boutons */
+/* Fields */
+@utility field { @apply w-full flex flex-col gap-2; }
+@utility field-label { @apply ms-2 flex items-center gap-2 text-sm font-semibold; }
+@utility field-input { @apply w-full px-4 py-2 text-sm text-text rounded-md border border-line bg-black shadow-xl shadow-bg/40 placeholder:text-text-dim focus:outline-none transition; }
+
+/* Buttons */
 @utility btn { @apply px-4 py-2 font-semibold rounded-md transition shadow-lg; }
 @utility btn-primary { @apply btn bg-accent hover:bg-accent-dark shadow-accent/30; }
 @utility btn-ghost { @apply btn border border-line bg-bg hover:bg-surface; }
