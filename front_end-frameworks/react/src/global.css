@@ -104,7 +104,7 @@
 
 /* Layout */
 @utility flex-center { @apply flex justify-center items-center; }
-@utility container-page { @apply relative w-full max-w-6xl mx-auto px-6 flex flex-col justify-center items-center gap-8 text-center; }
+@utility container-page { @apply relative max-w-6xl mx-auto px-6 flex flex-col justify-center items-center gap-8 text-center; }
 @utility section-dark { @apply relative pt-24 flex flex-col justify-center items-center bg-bg-alt overflow-hidden; }
 
 /* Texts */
@@ -124,4 +124,4 @@
 /* Buttons */
 @utility btn { @apply px-4 py-2 font-semibold rounded-md transition shadow-lg; }
 @utility btn-primary { @apply btn bg-accent hover:bg-accent-dark shadow-accent/30; }
-@utility btn-ghost { @apply btn border border-line bg-bg hover:bg-surface; }
+@utility btn-ghost { @apply btn border border-line bg-bg hover:bg-surface shadow-bg/40; }
