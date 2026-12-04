@@ -1,9 +1,40 @@
 /* Contact.jsx Component */
 
+import { useState } from "react";
 import { FolderCode, Users, Sparkles, User, AtSign, Mail } from "lucide-react";
 import GradientBackground from "./GradientBackground.jsx";
 
 function Contact() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [isSending, setIsSending] = useState(false);
+  const [feedback, setFeedBack] = useState("Please fill all required fields.");
+
+  function handleChange(e) {
+    setFormData({ ...formData, [e.target.name]: e.target.value});
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    setIsSending(true);
+    setFeedBack("Sending...");
+
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    setIsSending(false);
+    setFeedBack("Message sent!");
+    setFormData({ name: "", email: "", message: "" });
+
+    setTimeout(() => {
+      setFeedBack("Please fill all required fields.");
+    }, 3000);
+  }
+
+  const isNameValid = formData.name.trim().length >= 2;
+  const isEmailValid = formData.email.includes("@") && formData.email.includes(".");
+  const isMessageValid = formData.message.trim().length >= 10;
+  const isFormValid = isNameValid && isEmailValid && isMessageValid;
+
   return (
     <section
       id="contact-section"
@@ -54,7 +85,10 @@ function Contact() {
         </div>
 
         {/* Form */}
-        <form className="w-full max-w-2xl mt-8 p-8 flex flex-col justify-center items-center gap-8 text-start rounded-3xl border border-line bg-bg/80 backdrop-blur shadow-2xl shadow-bg/40">
+        <form
+          className="w-full max-w-2xl mt-8 p-8 flex flex-col justify-center items-center gap-8 text-start rounded-3xl border border-line bg-bg/80 backdrop-blur shadow-2xl shadow-bg/40"
+          onSubmit={handleSubmit}
+        >
           {/* F1 */}
           <div className="field">
             <label
@@ -71,7 +105,10 @@ function Contact() {
               type="text"
               placeholder="Your full name..."
               autoComplete="off"
-              className="field-input"
+              className={`field-input
+                ${isNameValid ? "focus:border-accent" : "focus:border-red-500"}`}
+              value={formData.name}
+              onChange={handleChange}
             />
           </div>
 
@@ -91,7 +128,10 @@ function Contact() {
               type="email"
               placeholder="you@example.com"
               autoComplete="off"
-              className="field-input"
+              className={`field-input
+                ${isEmailValid ? "focus:border-accent" : "focus:border-red-500"}`}
+              value={formData.email}
+              onChange={handleChange}
             />
           </div>
 
@@ -110,22 +150,24 @@ function Contact() {
               name="message"
               placeholder="Tell us about your project or learning goals!"
               autoComplete="off"
-              className="field-input min-h-32 resize-none"
+              className={`field-input min-h-32 resize-none
+                ${isMessageValid ? "focus:border-accent" : "focus:border-red-500"}`}
+              value={formData.message}
+              onChange={handleChange}
             />
           </div>
 
           {/* Button */}
           <button
             type="submit"
-            disabled
+            disabled={!isFormValid || isSending}
             className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             Send message
           </button>
 
-          <p className="-mt-3 text-sm text-text-dim">Please fill all required fields.</p>
+          {/* FeedBack */}
+          <p className="min-h-5 text-sm text-text-dim">{feedback}</p>
         </form>
       </div>
     </section>
