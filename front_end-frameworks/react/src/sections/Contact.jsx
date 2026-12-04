@@ -9,7 +9,7 @@ function Contact() {
       className="relative py-24 flex flex-col justify-center items-center border-b border-surface overflow-hidden"
     >
       {/* Gradient Background */}
-      <GradientBackground className=""/>
+      <GradientBackground />
 
       <div className="container-page">
         {/* Eyebrow */}
@@ -20,7 +20,7 @@ function Contact() {
         </p>
 
         {/* Title */}
-        <h2 className="section-title">
+        <h2 className="section-title text-5xl md:text-7xl">
           Ready to Explore
           <span className="block text-accent-soft">Agentic AI?</span>
         </h2>
@@ -29,13 +29,13 @@ function Contact() {
           <a
             href="https://www.holbertonschool.fr/rejoindre-lhippocamp"
             className="btn-primary"
-            targer="_blank"
+            target="_blank"
             rel="noopener noreferrer"
           >
             Enroll at Holberton School →
           </a>
           <a
-            href="https://www.holbertonschool.fr/rejoindre-lhippocamp"
+            href="https://www.holbertonschool.fr/admission"
             className="btn-ghost"
             targer="_blank"
             rel="noopener noreferrer"
