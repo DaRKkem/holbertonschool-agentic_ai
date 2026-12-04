@@ -1,6 +1,7 @@
 /* Footer.jsx Component */
 
-import { BrainCircuit } from "lucide-react";
+import Brand from "../ui/Brand.jsx";
+import SocialLink from "../ui/SocialLink.jsx";
 
 function Footer() {
   const year = new Date().getFullYear();
@@ -10,58 +11,15 @@ function Footer() {
       <div className="max-w-6xl mx-auto pt-24 pb-12 grid md:grid-cols-5 gap-8">
         <div className="md:col-span-2 flex flex-col items-start gap-4">
           {/* Logo/Description/SocialNetworks */}
-          <a href="#top" className="flex-center gap-2">
-           <div className="icon-box w-7 h-7 text-xs font-black">
-              <BrainCircuit className="w-4 h-4" />
-            </div>
-            <span className="text-sm font-bold">Agentic AI</span>
-          </a>
+          <Brand />
+
           <p className="text-xs text-text-dim">Explore the future of development with Agentic AI.</p>
           <div className="flex items-center gap-2">
 
-            {/* Instagram */}
-            <a
-              href="https://www.instagram.com/holbertonfrance/"
-              className="w-8 h-8 flex-center rounded-md border border-line bg-bg hover:bg-accent transition"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <i className="bi bi-instagram"></i>
-            </a>
-
-            {/* TikTok */}
-            <a
-              href="https://www.tiktok.com/@holbertonfrance"
-              className="w-8 h-8 flex-center rounded-md border border-line bg-bg hover:bg-accent transition"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok"
-            >
-              <i className="bi bi-tiktok"></i>
-            </a>
-
-            {/* X */}
-            <a
-              href="https://x.com/HolbertonFRA"
-              className="w-8 h-8 flex-center rounded-md border border-line bg-bg hover:bg-accent transition"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-            >
-              <i className="bi bi-twitter-x"></i>
-            </a>
-
-            {/* YouTube */}
-            <a
-              href="https://www.youtube.com/@HolbertonFrance"
-              className="w-8 h-8 flex-center rounded-md border border-line bg-bg hover:bg-accent transition"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-            >
-              <i className="bi bi-youtube"></i>
-            </a>
+            <SocialLink href="https://www.instagram.com/holbertonfrance/" label="Instagram" icon="bi-instagram" />
+            <SocialLink href="https://www.tiktok.com/@holbertonfrance" label="TikTok" icon="bi-tiktok" />
+            <SocialLink href="https://x.com/HolbertonFRA" label="X" icon="bi-twitter-x" />
+            <SocialLink href="https://www.youtube.com/@HolbertonFrance" label="YouTube" icon="bi-youtube" />
           </div>
         </div>
 

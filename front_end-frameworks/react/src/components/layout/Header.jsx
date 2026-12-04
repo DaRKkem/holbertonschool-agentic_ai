@@ -1,18 +1,14 @@
 /* Header.jsx Component */
 
-import { BrainCircuit } from "lucide-react";
+import Brand from "../ui/Brand.jsx";
+import Button from "../ui/Button.jsx";
 
 function Header() {
   return (
     <header className="fixed top-0 right-0 left-0 w-full z-50 text-text border-b border-surface bg-bg/80 backdrop-blur">
       <div className="max-w-6xl mx-auto h-14 px-6 flex justify-between items-center">
         {/* Logo */}
-        <a href="#top" className="flex-center gap-2">
-          <div className="icon-box w-7 h-7 text-xs font-black">
-            <BrainCircuit className="w-4 h-4" />
-          </div>
-          <span className="text-sm font-bold">Agentic AI</span>
-        </a>
+        <Brand />
 
         {/* Navigation */}
         <nav className="flex-center gap-8 text-xs text-text-dim">
@@ -24,14 +20,7 @@ function Header() {
           </ul>
 
           {/* CTA */}
-          <a
-            href="https://www.holbertonschool.fr/rejoindre-lhippocamp"
-            className="btn-primary text-text"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Enroll now
-          </a>
+          <Button href="https://www.holbertonschool.fr/rejoindre-lhippocamp" className="text-text">Enroll now</Button>
         </nav>
       </div>
     </header>
