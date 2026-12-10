@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ================= TAILWIND CSS TIPS =================
+ POSITION
+ relative      position: relative (sert de repère aux enfants absolute)
+ absolute      position: absolute
+ fixed         position: fixed (reste collé à l'écran)
+ inset-0       top/right/bottom/left: 0
+ inset-x-0     left: 0; right: 0
+ top-0 left-4  top: 0 / left: 1rem
+ z-50          z-index: 50 (passe au-dessus)
+ overflow-hidden  cache ce qui dépasse
+
+ TAILLE
+ w-full        width: 100%
+ w-7 h-7       width/height: 1.75rem
+ w-px h-px     1px (lignes fines)
+ h-14 h-48     height: 3.5rem / 12rem
+ max-w-2xl/4xl/6xl  max-width: 42rem / 56rem / 72rem
+
+ ESPACEMENTS (p = padding, m = margin)
+ px-4          padding gauche + droite: 1rem
+ py-2          padding haut + bas: 0.5rem
+ p-6 p-8       padding partout: 1.5rem / 2rem
+ pt-36 pb-24   padding-top: 9rem / padding-bottom: 6rem
+ pl-12         padding-left: 3rem
+ mx-auto       margin gauche/droite auto = centré
+ mt-1 mt-8     margin-top: 0.25rem / 2rem
+ gap-2 gap-8   espace entre enfants flex/grid: 0.5rem / 2rem
+
+ FLEX / GRID
+ flex          display: flex
+ flex-row/col  flex-direction: row / column
+ justify-center   centre sur l'axe principal
+ justify-between  espace max entre les éléments
+ items-center  centre sur l'axe secondaire
+ items-start   aligne au début
+ grid          display: grid
+ grid-cols-2   2 colonnes égales
+ grid-cols-[1fr_1.2fr]  colonnes sur mesure (la 2e un peu plus large)
+ block         display: block (passe à la ligne)
+ hidden        display: none
+
+ TEXTE
+ text-xs/sm/base/lg  0.75 / 0.875 / 1 / 1.125rem
+ text-4xl/5xl/7xl    2.25 / 3 / 4.5rem
+ text-[8px]    taille sur mesure
+ font-semibold/bold/black  graisse 600 / 700 / 900
+ tracking-tight   lettres resserrées
+ leading-none     line-height: 1
+ text-center/start  alignement du texte
+ antialiased   police plus lisse
+
+ BORDURES / OMBRES / EFFETS
+ border        bordure 1px
+ border-b      bordure en bas seulement
+ rounded-md/lg/xl/3xl  arrondis de plus en plus grands
+ rounded-full  totalement arrondi (pastille, cercle)
+ shadow-lg shadow-xl   ombre portée
+ shadow-btn/40 couleur de l'ombre à 40% d'opacité
+ bg-btn/10     fond à 10% d'opacité (le /X = opacité)
+ opacity-30    opacité 30% de l'élément entier
+ backdrop-blur floute ce qu'il y a derrière (effet verre)
+ transition    anime les changements (hover)
+
+ FONDS
+ bg-linear-to-b from-X to-Y   dégradé de haut en bas
+ bg-[...]      fond CSS sur mesure (radial-gradient…)
+ bg-size-[72px_72px]  background-size: 72px 72px
+
+ PRÉFIXES
+ md:           s'applique à partir de 768px (tablette/PC)
+ sm:           à partir de 640px
+ hover:        au survol de la souris
+
+ MES COULEURS (définies dans mon @theme)
+ main, muted, dark, darker, darken, darkest, btn, btn2, highlight
+*/
+
+@theme {
+  /* Background */
+  --color-bg: #020618;          /*  Slate 950 : fond principal       */
+  --color-bg-alt: #000000;      /*  Noir      : sections alternées   */
+  --color-surface: #0F172B;     /*  Slate 900 : survol, séparateurs  */
+  --color-line: #1D293D;        /*  Slate 800 : bordures             */
+
+  /* Accent */
+  --color-accent: var(--color-violet-500);      /*  Violet 500 : boutons             */
+  --color-accent-dark: var(--color-violet-600); /*  Violet 600 : survol bouton       */
+  --color-accent-soft: var(--color-violet-300); /*  Violet 300 : mots mis en avant   */
+
+  /* Text */
+  --color-text: #F8FAFC;        /*  Slate 50  : texte principal      */
+  --color-text-soft: #CBD5E1;   /*  Slate 300 : paragraphes          */
+  --color-text-dim: #64748B;    /*  Slate 500 : texte secondaire     */
+}
+
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-bg text-text antialiased ; }
+}
+
+
+/* Layout */
+@utility flex-center { @apply flex justify-center items-center; }
+@utility container-page { @apply relative max-w-6xl mx-auto px-6 flex flex-col justify-center items-center gap-8 text-center; }
+@utility section-dark { @apply relative pt-24 flex flex-col justify-center items-center bg-bg-alt overflow-hidden; }
+
+/* Texts */
+@utility badge { @apply px-4 py-2 flex-center gap-2 text-xs text-accent-soft rounded-full border border-accent/20 bg-accent/10; }
+@utility section-title { @apply max-w-4xl text-4xl md:text-5xl font-black tracking-tight leading-none; }
+@utility section-intro { @apply max-w-2xl text-sm md:text-base text-text-soft; }
+
+/* Boxes */
+@utility card { @apply rounded-3xl border border-line bg-bg shadow-xl shadow-bg/40; }
+@utility icon-box { @apply flex-center rounded-lg bg-accent shadow-lg shadow-accent/40; }
+
+/* Fields */
+@utility field { @apply w-full flex flex-col gap-2; }
+@utility field-label { @apply ms-2 flex items-center gap-2 text-sm font-semibold; }
+@utility field-input { @apply w-full px-4 py-2 text-sm text-text rounded-md border border-line bg-black shadow-xl shadow-bg/40 placeholder:text-text-dim focus:outline-none transition; }
+
+/* Buttons */
+@utility btn { @apply px-4 py-2 font-semibold rounded-md transition shadow-lg; }
+@utility btn-primary { @apply btn bg-accent hover:bg-accent-dark shadow-accent/30; }
+@utility btn-ghost { @apply btn border border-line bg-bg hover:bg-surface shadow-bg/40; }
