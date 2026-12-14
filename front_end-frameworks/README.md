@@ -1,161 +1,101 @@
-# Agentic AI — Landing Page
+# Agentic AI — Front-end Frameworks
 
-> A responsive landing page about Agentic AI, built with React, Vite and Tailwind CSS.
-
-🔗 **Live demo:** https://darkkem.github.io/holbertonschool-agentic_ai/front_end-frameworks/react/
-
-## Description
-
-This project is a single-page landing site presenting Agentic AI: what it is, what it can do, real-world use cases, and a contact form to start learning at Holberton School.
-
-The goal was to reproduce a provided live preview as accurately as possible, then refactor the code into a clean, reusable component architecture without changing the visual result.
+> One landing page about Agentic AI, built three times: with **React**, **Vue.js** and **Svelte**.
 
 Built as part of the Front-end Frameworks curriculum at Holberton School (2026).
 
-## Features
+## The Three Versions
 
-- Fixed header with brand logo, anchor navigation and call-to-action
-- Hero section with animated gradient background and reusable stat cards
-- About section comparing traditional AI and Agentic AI, with a step timeline
-- Features grid generated from data (`.map()`)
-- Insights loaded asynchronously from a mock service (`useEffect` + `async/await`)
-- Contact form with controlled inputs, live validation and simulated sending (`useState`)
-- Footer with social links (Bootstrap Icons), internal/external links and dynamic year
-- Fully responsive (mobile → desktop)
+| Version | Folder | Live demo | README |
+|---------|--------|-----------|--------|
+| ![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) | [`react/`](./react/) | [Open](https://darkkem.github.io/holbertonschool-agentic_ai/front_end-frameworks/react/) | [react/README.md](./react/README.md) |
+| ![Vue](https://img.shields.io/badge/Vue.js_3-35495E?logo=vuedotjs&logoColor=4FC08D) | [`vue/`](./vue/) | [Open](https://darkkem.github.io/holbertonschool-agentic_ai/front_end-frameworks/vue/) | [vue/README.md](./vue/README.md) |
+| ![Svelte](https://img.shields.io/badge/Svelte_5-FF3E00?logo=svelte&logoColor=white) | [`svelte/`](./svelte/) | [Open](https://darkkem.github.io/holbertonschool-agentic_ai/front_end-frameworks/svelte/) | [svelte/README.md](./svelte/README.md) |
 
-## Tech Stack
+## Description
 
-| Layer       | Technology                              |
-|-------------|-----------------------------------------|
-| Framework   | React 19                                |
-| Build tool  | Vite                                    |
-| Styling     | Tailwind CSS v4 (`@theme`, `@utility`)  |
-| Icons       | lucide-react, Bootstrap Icons           |
-| Linting     | ESLint                                  |
-| Deployment  | GitHub Pages (`gh-pages`)               |
+The project started with React: reproduce a provided live preview of an Agentic AI landing page as accurately as possible, then refactor it into a clean, reusable component architecture.
 
-## Project Structure
+The same page was then migrated to **Vue.js** and **Svelte**. All three versions share the same content, design, data and folder structure, so the only differences come from the frameworks themselves. Each migration has its own analysis:
+
+- [React vs Vue.js](./vue/comparison.md)
+- [React vs Svelte](./svelte/comparison.md)
+
+## Page Content
+
+Every version contains the same sections:
+
+- **Header**: fixed, with brand logo, anchor navigation and call-to-action
+- **Hero**: gradient background, title and stat cards
+- **About**: traditional AI vs Agentic AI, with a step timeline
+- **Features**: grid generated from data
+- **Insights**: cards loaded asynchronously from a mock service
+- **Contact**: form with live validation and simulated sending
+- **Footer**: social links, internal/external links and dynamic year
+
+## Shared Foundations
+
+| Layer       | Shared by all three versions             |
+|-------------|------------------------------------------|
+| Build tool  | Vite (dev server on port 3000, `base: "./"`) |
+| Styling     | Tailwind CSS v4 + the same `global.css` (`@theme` tokens, `@utility` classes) |
+| Icons       | Lucide (framework package) + Bootstrap Icons |
+| Data        | Same `data/` files (`features.js`, `insights.js`, `steps.js`) |
+| Services    | Same mock `services/insightsService.js`   |
+| Structure   | `components/` split into `layout / sections / cards / ui` |
+| Linting     | ESLint (flat config) + framework plugin   |
+| Deployment  | GitHub Pages, one sub-folder per version (`gh-pages -e front_end-frameworks/<name>`) |
+
+## Framework Comparison
+
+| Concept                  | React                       | Vue.js 3                        | Svelte 5                          |
+|--------------------------|-----------------------------|---------------------------------|-----------------------------------|
+| Component file           | `.jsx` function returning JSX | `.vue` SFC (`<script setup>` + `<template>`) | `.svelte` (script + markup) |
+| Props                    | function parameters         | `defineProps()`                 | `$props()`                        |
+| Children                 | `children`                  | `<slot />`                      | `{@render children()}`            |
+| Local state              | `useState`                  | `ref()` / `reactive()`          | `$state()`                        |
+| Derived values           | plain variables             | `computed()`                    | `$derived()`                      |
+| Load on mount            | `useEffect(fn, [])`         | `onMounted()`                   | `onMount()`                       |
+| Lists                    | `.map()` + `key`            | `v-for` + `:key`                | `{#each ... (key)}`               |
+| Conditions               | `&&` / ternary              | `v-if` / `v-else`               | `{#if}` / `{:else}`               |
+| Form inputs              | controlled (`value` + `onChange`) | `v-model`                 | `bind:value`                      |
+| Dynamic tag              | `<Tag>` variable            | `<component :is>`               | `<svelte:element this>`           |
+| Rendering                | Virtual DOM                 | Virtual DOM (compiled templates) | Compiled, no virtual DOM         |
+| Icons package            | `lucide-react`              | `lucide-vue-next`               | `@lucide/svelte`                  |
+| Production JS (gzip)     | ~76 kB                      | ~35 kB                          | ~30 kB                            |
+
+Production JS sizes are measured on the main bundle from `npm run build` (gzip).
+
+## Repository Structure
 
 ```bash
-react/
-├── index.html
-├── package.json
-├── vite.config.js
-├── public/
-└── src/
-    ├── App.jsx
-    ├── main.jsx
-    ├── global.css          # theme colors + custom utilities
-    │
-    ├── components/
-    │   ├── cards/
-    │   │   ├── FeatureCard.jsx
-    │   │   ├── InsightCard.jsx
-    │   │   └── StatCard.jsx
-    │   ├── layout/
-    │   │   ├── Footer.jsx
-    │   │   └── Header.jsx
-    │   ├── sections/
-    │   │   ├── About.jsx
-    │   │   ├── Contact.jsx
-    │   │   ├── Features.jsx
-    │   │   ├── Hero.jsx
-    │   │   └── Insights.jsx
-    │   └── ui/
-    │       ├── Brand.jsx
-    │       ├── Button.jsx
-    │       ├── GradientBackground.jsx
-    │       ├── SectionBadge.jsx
-    │       ├── SectionTitle.jsx
-    │       └── SocialLink.jsx
-    │
-    ├── data/
-    │   ├── features.js
-    │   ├── insights.js
-    │   └── steps.js
-    │
-    └── services/
-        └── insightsService.js
+front_end-frameworks/
+├── README.md          # this file
+├── react/             # original version (React 19)
+├── vue/               # migration to Vue.js 3 + comparison.md
+└── svelte/            # migration to Svelte 5 + comparison.md
 ```
 
-## Installation
+## Getting Started
+
+Each version is an independent Vite project:
 
 ```bash
 git clone https://github.com/DaRKkem/holbertonschool-agentic_ai.git
-cd holbertonschool-agentic_ai/front_end-frameworks/react
+cd holbertonschool-agentic_ai/front_end-frameworks/<react|vue|svelte>
 npm install
+npm run dev       # http://localhost:3000
 ```
 
-## Usage
-
-| Command           | Description                              |
-|-------------------|------------------------------------------|
-| `npm run dev`     | Start the dev server (http://localhost:5173) |
-| `npm run build`   | Build the production version in `dist/`  |
-| `npm run preview` | Preview the production build locally     |
-| `npm run lint`    | Run ESLint                               |
-| `npm run deploy`  | Build and publish to GitHub Pages        |
-
-## Design System
-
-Colors and reusable styles are centralized in `global.css`:
-
-- **Theme tokens** (`@theme`): `bg`, `bg-alt`, `surface`, `line`, `text`, `text-soft`, `text-dim`, `accent`, `accent-dark`, `accent-soft` (mapped to Tailwind's slate and violet palettes).
-- **Custom utilities** (`@utility`): `container-page`, `section-dark`, `badge`, `section-title`, `section-intro`, `card`, `icon-box`, `btn`, `btn-primary`, `btn-ghost`, `field`, `field-label`, `field-input`.
-
-Changing one token or utility updates the whole page.
-
-## Reusable Components
-
-| Component       | Props                                  | Used in                    |
-|-----------------|----------------------------------------|----------------------------|
-| `Brand`         | —                                      | Header, Footer             |
-| `Button`        | `href`, `children`, `variant`, `className` | Header, Hero, Contact  |
-| `SectionBadge`  | `children`                             | All sections               |
-| `SectionTitle`  | `children`, `className`, `as`          | All sections (`as="h1"` in Hero) |
-| `SocialLink`    | `href`, `label`, `icon`                | Footer                     |
-| `StatCard`      | `value`, `label`                       | Hero                       |
-| `FeatureCard`   | `icon`, `title`, `description`         | Features                   |
-| `InsightCard`   | `category`, `title`, `description`, `image`, `index` | Insights     |
-
-## Quality
-
-| Check                     | Result                         |
-|---------------------------|--------------------------------|
-| Lighthouse (desktop)      | 100                            |
-| Lighthouse (mobile)       | 98                             |
-| W3C HTML Validator        | 0 errors, 0 warnings           |
-| ESLint                    | 0 problems                     |
-
-Semantic HTML: `header`, `main`, `section`, `article`, `footer`, one `h1`, ordered heading hierarchy, `alt` on every image, `aria-label` on icon-only links.
-
-## Work Method
-
-I built this project step by step, one task at a time:
-
-1. **Read the brief and inspect the live preview** with DevTools to understand the layout (flex/grid, spacing, colors).
-2. **Write the static JSX first**, section by section, then compare it side by side with the preview and fix every difference (spacing, shadows, opacity, widths).
-3. **Extract repeated styles** into Tailwind `@utility` classes and theme tokens, to avoid copy-pasting long class lists.
-4. **Add the dynamic logic** only once the static version matched: data + `.map()`, `useEffect` for async loading, `useState` for the controlled form and its validation.
-5. **Refactor** into `layout / sections / cards / ui` components with props, checking that the page stayed pixel-identical.
-6. **Validate**: ESLint, Lighthouse, W3C validator, then deploy to GitHub Pages.
-
-I used an AI assistant (Claude) as a **tutor**: to explain concepts I didn't know yet (controlled inputs, Promises, `async/await`, regex, Tailwind v4 utilities), to debug errors and to review my code. I wrote and integrated the code myself, and I made sure to understand every line before keeping it.
+The same scripts exist in all three: `dev`, `build`, `preview`, `lint`, `fix`, `deploy`.
 
 ## What I Learned
 
-- Building a React app with Vite and Tailwind CSS v4
-- Component architecture and props
-- Rendering lists from data with `.map()` and `key`
-- `useState`, controlled inputs and form validation
-- `useEffect` and asynchronous data loading with `async/await` and Promises
-- Accessibility basics (`aria-label`, `alt`, semantic tags, heading order)
-- Performance and SEO checks with Lighthouse
-- Deploying a Vite project to GitHub Pages
-
-## Status
-
-✅ Complete — Holberton School, Front-end Frameworks curriculum, 2026
+- Building a component-based app with React, then rebuilding it with Vue and Svelte
+- How three frameworks express the same ideas: props, state, derived values, lifecycle, lists and forms
+- Keeping a design system framework-independent with Tailwind CSS v4 (`@theme`, `@utility`)
+- Separating data and services from UI so they can be reused as-is
+- Deploying several Vite apps to sub-folders of the same GitHub Pages site
 
 ## Author
 
