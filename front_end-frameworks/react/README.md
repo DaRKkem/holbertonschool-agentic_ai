@@ -1,8 +1,10 @@
-# Agentic AI — Landing Page
+# Agentic AI — Landing Page (React)
 
 > A responsive landing page about Agentic AI, built with React, Vite and Tailwind CSS.
 
 🔗 **Live demo:** https://darkkem.github.io/holbertonschool-agentic_ai/front_end-frameworks/react/
+
+🧭 **Other versions:** [Vue.js](../vue/) · [Svelte](../svelte/) · [Overview](../)
 
 ## Description
 
@@ -15,7 +17,7 @@ Built as part of the Front-end Frameworks curriculum at Holberton School (2026).
 ## Features
 
 - Fixed header with brand logo, anchor navigation and call-to-action
-- Hero section with animated gradient background and reusable stat cards
+- Hero section with layered gradient background and reusable stat cards
 - About section comparing traditional AI and Agentic AI, with a step timeline
 - Features grid generated from data (`.map()`)
 - Insights loaded asynchronously from a mock service (`useEffect` + `async/await`)
@@ -41,6 +43,7 @@ react/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── eslint.config.js
 ├── public/
 └── src/
     ├── App.jsx
@@ -90,11 +93,12 @@ npm install
 
 | Command           | Description                              |
 |-------------------|------------------------------------------|
-| `npm run dev`     | Start the dev server (http://localhost:5173) |
+| `npm run dev`     | Start the dev server (http://localhost:3000) |
 | `npm run build`   | Build the production version in `dist/`  |
 | `npm run preview` | Preview the production build locally     |
 | `npm run lint`    | Run ESLint                               |
-| `npm run deploy`  | Build and publish to GitHub Pages        |
+| `npm run fix`     | Run ESLint and fix what can be fixed     |
+| `npm run deploy`  | Build and publish to `front_end-frameworks/react` on the `gh-pages` branch |
 
 ## Design System
 
